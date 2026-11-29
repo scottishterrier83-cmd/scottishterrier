@@ -1,0 +1,46 @@
+{
+  "name": "scottish-terrier-company",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Server-rendered Scottish Terrier catalogue and private owner admin",
+  "scripts": {
+    "postinstall": "prisma generate",
+    "start": "node scripts/check-db-env.js production && prisma migrate deploy && node scripts/run-server.js production",
+    "dev": "node scripts/check-db-env.js development && node scripts/run-server.js development",
+    "test": "node --test",
+    "build": "prisma generate && next build --webpack",
+    "preflight": "node scripts/check-db-env.js",
+    "preflight:production": "node scripts/check-db-env.js production",
+    "db:generate": "prisma generate",
+    "db:migrate": "node scripts/check-db-env.js && prisma migrate dev",
+    "db:deploy": "node scripts/check-db-env.js && prisma migrate deploy",
+    "db:studio": "prisma studio",
+    "db:import-sqlite": "node scripts/import-sqlite.js",
+    "seed:demo": "node scripts/seed-demo.js",
+    "demo:remove": "node scripts/remove-demo.js"
+  },
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1175.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "next": "^16.4.6",
+    "nodemailer": "^10.6.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.5"
+  },
+  "type": "module",
+  "devDependencies": {
+    "prisma": "^7.10.1"
+  },
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true
+  }
+}

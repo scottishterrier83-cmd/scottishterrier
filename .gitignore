@@ -1,0 +1,11 @@
+node_modules/
+/.next/
+/.next-dev/
+.env
+data/
+private/uploads/
+/private/health/
+/public/uploads/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

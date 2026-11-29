@@ -1,0 +1,308 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Setting {
+  key   String @id
+  value String @default("")
+  @@map("settings")
+}
+
+model Dog {
+  id              Int      @id @default(autoincrement())
+  reference       String   @unique
+  slug            String   @unique
+  name            String
+  sex             String   @default("")
+  dob             String?
+  dobEstimated    Int      @default(0) @map("dob_estimated")
+  colour          String   @default("")
+  priceCents      Int?     @map("price_cents")
+  currency        String   @default("USD")
+  location        String   @default("")
+  descriptionEn   String   @default("") @map("description_en")
+  descriptionFr   String   @default("") @map("description_fr")
+  status          String   @default("Upcoming")
+  published       Int      @default(0)
+  archived        Int      @default(0)
+  showHistory     Int      @default(0) @map("show_history")
+  featured        Int      @default(0)
+  expectedReady   String?  @map("expected_ready")
+  photo           String?
+  focalX          Float    @default(0.5) @map("focal_x")
+  focalY          Float    @default(0.5) @map("focal_y")
+  createdAt       String   @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("created_at") @db.Text
+  updatedAt       String   @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("updated_at") @db.Text
+  registration    String   @default("")
+  photoAltEn      String   @default("") @map("photo_alt_en")
+  photoAltFr      String   @default("") @map("photo_alt_fr")
+  isDemo          Int      @default(0) @map("is_demo")
+  litterId        Int?     @map("litter_id")
+  sireId          Int?     @map("sire_id")
+  damId           Int?     @map("dam_id")
+  litter          Litter?  @relation(fields: [litterId], references: [id])
+  sire            Parent?  @relation("DogSire", fields: [sireId], references: [id])
+  dam             Parent?  @relation("DogDam", fields: [damId], references: [id])
+  parentProfile   Parent?  @relation("ParentDog")
+  photos          DogPhoto[]
+  healthRecords   HealthRecord[]
+  statusHistory   StatusHistory[]
+  enquiries       Enquiry[]
+  updates         DevelopmentUpdate[]
+  testimonials    Testimonial[]
+  @@index([published, archived, status], map: "idx_dogs_public")
+  @@index([isDemo], map: "idx_demo_dogs")
+  @@map("dogs")
+}
+
+model Litter {
+  id           Int      @id @default(autoincrement())
+  reference    String   @unique
+  slug         String   @unique
+  label        String
+  status       String   @default("Planned")
+  descriptionEn String  @default("") @map("description_en")
+  descriptionFr String  @default("") @map("description_fr")
+  expectedBirth String? @map("expected_birth")
+  actualBirth  String?  @map("actual_birth")
+  expectedCount Int?    @map("expected_count")
+  actualCount  Int?     @map("actual_count")
+  published    Int      @default(0)
+  showHistory  Int      @default(0) @map("show_history")
+  createdAt    String   @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("created_at") @db.Text
+  isDemo       Int      @default(0) @map("is_demo")
+  sireId       Int?     @map("sire_id")
+  damId        Int?     @map("dam_id")
+  sire         Parent?  @relation("LitterSire", fields: [sireId], references: [id])
+  dam          Parent?  @relation("LitterDam", fields: [damId], references: [id])
+  dogs         Dog[]
+  enquiries    Enquiry[]
+  waitlist     Waitlist[]
+  updates      DevelopmentUpdate[]
+  @@index([isDemo], map: "idx_demo_litters")
+  @@map("litters")
+}
+
+model Enquiry {
+  id             Int      @id @default(autoincrement())
+  reference      String   @unique
+  kind           String   @default("General")
+  dogId          Int?     @map("dog_id")
+  litterId       Int?     @map("litter_id")
+  snapshot       String   @default("{}")
+  name           String
+  phone          String
+  email          String   @default("")
+  location       String   @default("")
+  method         String   @default("")
+  message        String   @default("")
+  consentVersion String   @map("consent_version")
+  consentAt      String   @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("consent_at") @db.Text
+  status         String   @default("New")
+  privateNote    String   @default("") @map("private_note")
+  needsReview    Int      @default(0) @map("needs_review")
+  createdAt      String   @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("created_at") @db.Text
+  dog            Dog?     @relation(fields: [dogId], references: [id])
+  litter         Litter?  @relation(fields: [litterId], references: [id])
+  appointment    Appointment?
+  @@index([createdAt(sort: Desc)], map: "idx_enquiries_created")
+  @@map("enquiries")
+}
+
+model Waitlist {
+  id               Int      @id @default(autoincrement())
+  reference        String   @unique
+  name             String
+  phone            String
+  email            String   @default("")
+  location         String
+  gender           String   @default("")
+  colour           String   @default("")
+  litterId         Int?     @map("litter_id")
+  message          String   @default("")
+  consentVersion   String   @map("consent_version")
+  status           String   @default("New")
+  createdAt        String   @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("created_at") @db.Text
+  litterPreference String  @default("No preference") @map("litter_preference")
+  litter           Litter?  @relation(fields: [litterId], references: [id])
+  @@map("waitlist")
+}
+
+model AdminSession {
+  tokenHash String @id @map("token_hash")
+  expiresAt BigInt @map("expires_at")
+  @@map("admin_sessions")
+}
+
+model StatusHistory {
+  id        Int    @id @default(autoincrement())
+  dogId     Int    @map("dog_id")
+  status    String
+  changedAt String @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("changed_at") @db.Text
+  dog       Dog    @relation(fields: [dogId], references: [id])
+  @@map("status_history")
+}
+
+model Appointment {
+  id             Int      @id @default(autoincrement())
+  reference      String   @unique
+  enquiryId      Int      @unique @map("enquiry_id")
+  preferredDates String   @map("preferred_dates")
+  status         String   @default("Requested")
+  privateNote    String   @default("") @map("private_note")
+  createdAt      String   @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("created_at") @db.Text
+  enquiry        Enquiry  @relation(fields: [enquiryId], references: [id])
+  @@map("appointments")
+}
+
+model Parent {
+  id             Int      @id @default(autoincrement())
+  slug           String   @unique
+  name           String
+  callName       String   @default("") @map("call_name")
+  sex            String   @default("")
+  dob            String?
+  colour         String   @default("")
+  registration   String   @default("")
+  pedigreeJson   String   @default("[]") @map("pedigree_json")
+  descriptionEn  String   @default("") @map("description_en")
+  descriptionFr  String   @default("") @map("description_fr")
+  photo          String?
+  published      Int      @default(0)
+  createdAt      String   @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("created_at") @db.Text
+  photoAltEn     String   @default("") @map("photo_alt_en")
+  photoAltFr     String   @default("") @map("photo_alt_fr")
+  dogId          Int?     @unique @map("dog_id")
+  linkedDog      Dog?     @relation("ParentDog", fields: [dogId], references: [id])
+  siredDogs      Dog[]    @relation("DogSire")
+  dammedDogs     Dog[]    @relation("DogDam")
+  siredLitters   Litter[] @relation("LitterSire")
+  dammedLitters  Litter[] @relation("LitterDam")
+  healthRecords  HealthRecord[]
+  @@map("parents")
+}
+
+model HealthRecord {
+  id                 Int      @id @default(autoincrement())
+  dogId              Int?     @map("dog_id")
+  parentId           Int?     @map("parent_id")
+  recordType         String   @map("record_type")
+  label              String
+  value              String   @default("")
+  clinic             String   @default("")
+  recordDate         String?  @map("record_date")
+  nextDue            String?  @map("next_due")
+  documentPath       String?  @map("document_path")
+  issuer             String   @default("")
+  visibility         String   @default("Private")
+  microchipVisibility String  @default("Hidden") @map("microchip_visibility")
+  createdAt          String   @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("created_at") @db.Text
+  dog                Dog?     @relation(fields: [dogId], references: [id])
+  parent             Parent?  @relation(fields: [parentId], references: [id])
+  @@index([visibility], map: "idx_health_visibility")
+  @@map("health_records")
+}
+
+model DevelopmentUpdate {
+  id           Int      @id @default(autoincrement())
+  litterId     Int?     @map("litter_id")
+  dogId        Int?     @map("dog_id")
+  stage        String
+  date         String
+  descriptionEn String  @default("") @map("description_en")
+  descriptionFr String  @default("") @map("description_fr")
+  mediaJson    String   @default("[]") @map("media_json")
+  status       String   @default("Draft")
+  publishAt    String?  @map("publish_at")
+  createdAt    String   @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("created_at") @db.Text
+  litter       Litter?  @relation(fields: [litterId], references: [id])
+  dog          Dog?     @relation(fields: [dogId], references: [id])
+  @@index([status, publishAt], map: "idx_updates_public")
+  @@map("development_updates")
+}
+
+model Faq {
+  id         Int    @id @default(autoincrement())
+  category   String
+  questionEn String @map("question_en")
+  answerEn   String @map("answer_en")
+  questionFr String @default("") @map("question_fr")
+  answerFr   String @default("") @map("answer_fr")
+  showHome   Int    @default(0) @map("show_home")
+  published  Int    @default(0)
+  position   Int    @default(0)
+  @@index([published, position], map: "idx_faq_public")
+  @@map("faqs")
+}
+
+model Article {
+  id        Int     @id @default(autoincrement())
+  slug      String  @unique
+  category  String
+  titleEn   String  @map("title_en")
+  titleFr   String  @default("") @map("title_fr")
+  bodyEn    String  @default("") @map("body_en")
+  bodyFr    String  @default("") @map("body_fr")
+  reviewedAt String? @map("reviewed_at")
+  published Int     @default(0)
+  @@map("articles")
+}
+
+model Testimonial {
+  id               Int      @id @default(autoincrement())
+  displayName      String   @map("display_name")
+  quote            String
+  originalQuote    String   @default("") @map("original_quote")
+  originalLanguage String   @default("en") @map("original_language")
+  translation      String   @default("")
+  permissionNote   String   @map("permission_note")
+  permissionDate   String?  @map("permission_date")
+  dogId            Int?     @map("dog_id")
+  published        Int      @default(0)
+  createdAt        String   @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("created_at") @db.Text
+  testimonialDate  String?  @map("testimonial_date")
+  dog              Dog?     @relation(fields: [dogId], references: [id])
+  @@map("testimonials")
+}
+
+model Media {
+  id          Int      @id @default(autoincrement())
+  fileName    String   @map("file_name")
+  storagePath String   @map("storage_path")
+  altEn       String   @default("") @map("alt_en")
+  altFr       String   @default("") @map("alt_fr")
+  focalX      Float    @default(0.5) @map("focal_x")
+  focalY      Float    @default(0.5) @map("focal_y")
+  published   Int      @default(0)
+  createdAt   String   @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("created_at") @db.Text
+  @@map("media")
+}
+
+model HealthTestCatalogue {
+  id       Int    @id @default(autoincrement())
+  name     String @unique
+  guidance String @default("Confirm with your veterinarian")
+  active   Int    @default(1)
+  @@map("health_test_catalogue")
+}
+
+model DogPhoto {
+  id          Int      @id @default(autoincrement())
+  dogId       Int      @map("dog_id")
+  storagePath String   @map("storage_path")
+  altEn       String   @default("") @map("alt_en")
+  altFr       String   @default("") @map("alt_fr")
+  captionEn   String   @default("") @map("caption_en")
+  captionFr   String   @default("") @map("caption_fr")
+  focalX      Float    @default(0.5) @map("focal_x")
+  focalY      Float    @default(0.5) @map("focal_y")
+  position    Int      @default(0)
+  createdAt   String   @default(dbgenerated("CURRENT_TIMESTAMP::text")) @map("created_at") @db.Text
+  dog         Dog      @relation(fields: [dogId], references: [id])
+  @@index([dogId, position, id], map: "idx_dog_photos")
+  @@map("dog_photos")
+}

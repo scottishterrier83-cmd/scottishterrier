@@ -1,0 +1,3 @@
+import {notFound} from 'next/navigation';
+const titles={privacy:'Privacy Policy',terms:'Terms and Conditions',sales:'Sales and Enquiry Information',welfare:'Animal Welfare Policy',collection:'Collection and Transportation Information'};
+export default async function Policy({params}){const{slug}=await params,title=titles[slug];if(!title)notFound();return <section className="page-heading"><p className="eyebrow">POLICY</p><h1>{title}</h1><p>This policy must be reviewed and completed by the owner before launch. Contact details, legal jurisdiction, data retention periods, and operational commitments have not been provided, so no specific claims have been added.</p></section>}

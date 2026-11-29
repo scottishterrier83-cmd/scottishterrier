@@ -1,0 +1,6 @@
+import Link from 'next/link';
+import {PublicForm} from '../../components/public-form.jsx';
+import {getLang} from '../../lib/copy.js';
+import {db} from '../../db.js';
+export const dynamic='force-dynamic';
+export default async function Contact({searchParams}){const sp=await searchParams,l=getLang(sp),vals=Object.fromEntries((await db.prepare('SELECT key,value FROM settings').all()).map(x=>[x.key,x.value]));return <><section className="page-heading"><p className="eyebrow">SCOTTISH TERRIER COMPANY</p><h1>Contact</h1><div className="contact-details">{vals.telephone&&<p>Telephone: <a href={`tel:${encodeURIComponent(vals.telephone)}`}>{vals.telephone}</a></p>}{vals.whatsapp&&<p>WhatsApp: <a href={`https://wa.me/${encodeURIComponent(vals.whatsapp.replace(/\D/g,''))}`} rel="noreferrer">Start a conversation</a></p>}{vals.owner_email&&<p>Email: <a href={`mailto:${vals.owner_email}`}>{vals.owner_email}</a></p>}{vals.general_location&&<p>{vals.general_location}</p>}{vals.business_hours&&<p>{vals.business_hours}</p>}</div>{!vals.telephone&&!vals.whatsapp&&!vals.owner_email&&!vals.general_location&&!vals.business_hours&&<p>Contact details will appear here when configured by the owner.</p>}</section><PublicForm kind="contact" lang={l}/></>}

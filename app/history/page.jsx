@@ -1,0 +1,5 @@
+import Link from 'next/link';
+import {getLitters,getHistoricalDogs} from '../../lib/data.js';
+import {getLang,copy} from '../../lib/copy.js';
+export const dynamic='force-dynamic';
+export default async function History({searchParams}){const sp=await searchParams,l=getLang(sp),[litters,sold]=await Promise.all([getLitters(true),getHistoricalDogs()]);return <><section className="page-heading"><p className="eyebrow">THE ARCHIVE</p><h1>{copy[l].history}</h1><p>Historical litters and dogs appear only when the owner chooses to publish them.</p></section><section className="litter-grid page-grid">{litters.map(x=><article className="litter-card" key={x.id}><p className="ref">{x.reference}</p><h2>{x.label}</h2><p>{x.status}{x.actual_birth?` · ${x.actual_birth}`:''}</p><Link href={`/litters/${x.slug}?lang=${l}`}>Explore the litter →</Link></article>)}{sold.map(x=><article className="litter-card" key={x.id}><p className="ref">{x.reference}</p><h2>{x.name}</h2><p>Sold</p><Link href={`/dogs/${x.slug}?lang=${l}`}>View historical profile →</Link></article>)}{!litters.length&&!sold.length&&<p>No previous litters or dogs have been published.</p>}</section></>}

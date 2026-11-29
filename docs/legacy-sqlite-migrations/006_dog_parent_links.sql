@@ -1,0 +1,2 @@
+ALTER TABLE dogs ADD COLUMN sire_id INTEGER REFERENCES parents(id);
+ALTER TABLE dogs ADD COLUMN dam_id INTEGER REFERENCES parents(id);

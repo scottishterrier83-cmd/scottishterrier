@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS dog_photos (
+ id INTEGER PRIMARY KEY, dog_id INTEGER NOT NULL REFERENCES dogs(id), storage_path TEXT NOT NULL,
+ alt_en TEXT NOT NULL DEFAULT '', alt_fr TEXT NOT NULL DEFAULT '', caption_en TEXT NOT NULL DEFAULT '', caption_fr TEXT NOT NULL DEFAULT '',
+ focal_x REAL NOT NULL DEFAULT .5, focal_y REAL NOT NULL DEFAULT .5, position INTEGER NOT NULL DEFAULT 0,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_dog_photos ON dog_photos(dog_id,position,id);
