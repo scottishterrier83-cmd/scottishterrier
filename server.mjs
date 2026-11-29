@@ -44,7 +44,21 @@ async function session(req){const token=req.cookies?.stc_session||String(req.hea
 async function requireAuth(req,res,nextFn){const token=await session(req);if(!token)return res.status(401).json({error:'Authentication required'});req.sessionToken=token;nextFn();}
 async function protect(req,res,nextFn){const token=await session(req);if(!token)return res.status(401).json({error:'Authentication required'});req.sessionToken=token;const csrf=req.get('x-csrf-token')||req.body?.csrf;if(!csrf||csrf!==csrfFor(req.sessionToken))return res.status(403).json({error:'Invalid or expired request token'});nextFn();}
 function limit(req,res,nextFn){const ip=req.ip||req.socket.remoteAddress||'unknown',now=Date.now(),keys=[ip];if(req.path.startsWith('/api/forms/')){if(req.body?.phone)keys.push(`phone:${String(req.body.phone).replace(/\D/g,'')}`);if(req.body?.email)keys.push(`email:${String(req.body.email).toLowerCase()}`);}for(const key of keys){const times=(throttles.get(key)||[]).filter(t=>now-t<60000);times.push(now);throttles.set(key,times);if(times.length>8)return res.status(429).json({error:'Please wait a minute before trying again.'});}nextFn();}
-function validateOrigin(req,res,nextFn){const origin=req.get('origin');const base=process.env.SITE_URL;if(origin&&base){try{if(new URL(origin).origin!==new URL(base).origin)return res.status(403).json({error:'Origin rejected'});}catch{return res.status(403).json({error:'Origin rejected'});}}nextFn();}
+function validateOrigin(req,res,nextFn){
+  const origin=req.get('origin');
+  const referer=req.get('referer');
+  const requestSource=origin||referer;
+  if(!requestSource||requestSource==='null')return res.status(403).json({error:'Origin rejected'});
+  let sourceOrigin;
+  try{sourceOrigin=new URL(requestSource).origin;}catch{return res.status(403).json({error:'Origin rejected'});}
+  const allowedOrigins=new Set();
+  try{if(process.env.SITE_URL)allowedOrigins.add(new URL(process.env.SITE_URL).origin);}catch{}
+  // Render terminates HTTPS before forwarding to Express. Trust the forwarded
+  // protocol only according to TRUST_PROXY, then allow this exact host origin.
+  try{if(req.get('host'))allowedOrigins.add(new URL(`${req.protocol}://${req.get('host')}`).origin);}catch{}
+  if(!allowedOrigins.has(sourceOrigin))return res.status(403).json({error:'Origin rejected'});
+  nextFn();
+}
 function emailTransport(){if(!process.env.SMTP_HOST)return null;return nodemailer.createTransport({host:process.env.SMTP_HOST,port:Number(process.env.SMTP_PORT||587),secure:process.env.SMTP_SECURE==='true',auth:process.env.SMTP_USER?{user:process.env.SMTP_USER,pass:process.env.SMTP_PASSWORD}:undefined});}
 async function notifyOwner(subject,text,replyTo=''){const t=emailTransport(),to=(await setting('owner_email'))||process.env.OWNER_EMAIL;if(!t||!to||!process.env.MAIL_FROM){console.warn('Email notification not sent: configure SMTP_HOST, MAIL_FROM, and the owner email address.');return false;}try{await t.sendMail({from:process.env.MAIL_FROM,to,subject,text,...(replyTo?{replyTo}:{})});return true;}catch(err){console.error('Email notification failed:',err.message);return false;}}
 const publicDogSql="SELECT * FROM dogs WHERE published=1 AND archived=0 AND status IN ('Available','Reserved','Upcoming')";

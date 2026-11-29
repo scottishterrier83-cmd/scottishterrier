@@ -5,9 +5,10 @@ import { getDog, getHealth, getDogPhotos, getDogs, ageAt } from '../../../lib/da
 import { getLang, copy } from '../../../lib/copy.js';
 import { DogCard } from '../../../components/dog-card.jsx';
 import PhotoGallery from '../../../components/photo-gallery.jsx';
+import {searchDescription} from '../../../lib/seo.js';
 
 export const dynamic = 'force-dynamic';
-export async function generateMetadata({ params }) { const { slug } = await params, d = await getDog(slug); return d ? { title: `${d.name} · Scottish Terrier`, description: `${d.name} · ${d.sex} ${d.colour}. Owner listing reference ${d.reference}.`, openGraph: { title: `${d.name} · Scottish Terrier`, description: d.description_en || `Scottish Terrier listing ${d.reference}.`, images: d.photo ? [{ url: d.photo }] : [] } } : { title: 'Scottish Terrier' }; }
+export async function generateMetadata({ params }) { const { slug } = await params, dog = await getDog(slug); if (!dog) return { title: 'Scottish Terrier profile' }; const description = searchDescription(dog.description_en, `${dog.name} is an owner-published ${dog.sex || ''} Scottish Terrier${dog.colour ? ` in ${dog.colour}` : ''}. View photos and listing details.`); return { title: `${dog.name} · Scottish Terrier`, description, alternates: { canonical: `/dogs/${dog.slug}` }, openGraph: { type: 'article', title: `${dog.name} · Scottish Terrier`, description, images: dog.photo ? [{ url: dog.photo, alt: dog.photo_alt_en || dog.name }] : [] } }; }
 export default async function DogProfile({ params, searchParams }) {
     const { slug } = await params, sp = await searchParams, l = getLang(sp), d = copy[l], dog = await getDog(slug); if (!dog) notFound();
     const [health, savedPhotos, availableDogs, healthDisclaimer, showSoldPrices, wa] = await Promise.all([getHealth(dog.id), getDogPhotos(dog.id), getDogs(), setting('health_disclaimer'), setting('show_sold_prices'), setting('whatsapp')]);

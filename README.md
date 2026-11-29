@@ -36,7 +36,7 @@ Set `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, and `SMTP_SECURE=false` for Gma
 
 ## Production deployment
 
-This is a long-running custom Node server, not a serverless Next.js app. Use a Node host that supports a persistent disk for uploads, or configure Neon Object Storage with `FILE_STORAGE_DRIVER=neon` as described below. Use Node.js 22.12 LTS or 24 LTS; Prisma 7 does not recommend Node 26 Current for production. Configure `DATABASE_URL` with the Neon direct URL, `DATABASE_URL_POOLED` with the pooled runtime URL, `SITE_URL` as the final HTTPS origin (without a path), a unique 32+ character `SESSION_SECRET`, and a valid `ADMIN_PASSWORD_HASH`. Configure SMTP plus `OWNER_EMAIL` and `MAIL_FROM` so enquiry notifications reach the owner.
+This is a long-running custom Node server, not a serverless Next.js app. Use a Node host that supports a persistent disk for uploads, or configure Neon Object Storage with `FILE_STORAGE_DRIVER=neon` as described below. Use Node.js 22.12 LTS or 24 LTS; Prisma 7 does not recommend Node 26 Current for production. Configure `DATABASE_URL` with the Neon direct URL, `DATABASE_URL_POOLED` with the pooled runtime URL, `SITE_URL` as the final HTTPS origin (without a path), a unique 32+ character `SESSION_SECRET`, and a valid `ADMIN_PASSWORD_HASH`. On Render, set `SITE_URL` to the canonical custom domain you use to open the site, for example `https://example.com` (no path, query, or trailing slash). Configure SMTP plus `OWNER_EMAIL` and `MAIL_FROM` so enquiry notifications reach the owner.
 
 ### Neon Object Storage uploads
 

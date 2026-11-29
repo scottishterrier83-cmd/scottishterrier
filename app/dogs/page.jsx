@@ -19,6 +19,7 @@ export async function generateMetadata({ searchParams }) {
     filtered = Object.keys(sp || {}).some((k) => k !== "lang");
   return {
     title: "Explore Our Scottish Terriers",
+    description: "Browse owner-published Scottish Terrier profiles, photos, availability, age, colour and listing details.",
     alternates: { canonical: "/dogs" },
     ...(filtered ? { robots: { index: false, follow: true } } : {}),
   };

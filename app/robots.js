@@ -1,1 +1,3 @@
-export default function robots(){const base=process.env.SITE_URL||'http://localhost:3000';return{rules:[{userAgent:'*',allow:'/',disallow:['/admin','/api','/enquiry','/waitlist','/visit']}],sitemap:`${base}/sitemap.xml`}}
+import {siteOrigin} from '../lib/seo.js';
+
+export default function robots(){return{rules:[{userAgent:'*',allow:'/',disallow:['/api/']}],sitemap:`${siteOrigin()}/sitemap.xml`}}
