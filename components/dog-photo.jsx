@@ -13,5 +13,5 @@ export default function DogPhoto({src,alt='',className='',loading='lazy'}){
     setFit('cover');
     if(imageRef.current?.complete)chooseFit(imageRef.current);
   },[src]);
-  return <img ref={imageRef} src={src} alt={alt} loading={loading} onLoad={event=>chooseFit(event.currentTarget)} className={`${className} photo-fit-${fit}`.trim()}/>;
+  return <img ref={imageRef} src={src} alt={alt} loading={loading} decoding="async" onLoad={event=>chooseFit(event.currentTarget)} className={`${className} photo-fit-${fit}`.trim()} data-photo-fit={fit} style={{objectFit:fit,objectPosition:'50% 50%'}}/>;
 }

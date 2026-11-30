@@ -131,7 +131,7 @@ nav#primary-nav>a {
     padding: 70px clamp(24px, 8vw, 128px);
     overflow: hidden;
     background: #e9e3d5;
-    border-radius: 0 0 34px 34px
+    border-radius: 0
 }
 
 .hero-background {
@@ -150,7 +150,7 @@ nav#primary-nav>a {
     z-index: -1;
     inset: 0;
     content: "";
-    background: linear-gradient(90deg, rgba(248, 245, 237, .96) 0%, rgba(248, 245, 237, .88) 38%, rgba(248, 245, 237, .45) 66%, rgba(248, 245, 237, .08) 100%)
+    background: linear-gradient(90deg, rgba(248, 245, 237, .72) 0%, rgba(248, 245, 237, .5) 38%, rgba(248, 245, 237, .2) 66%, rgba(248, 245, 237, .03) 100%)
 }
 
 .hero-copy {
@@ -331,7 +331,7 @@ h3 {
 }
 
 .photo-placeholder {
-    height: 260px;
+    height: 300px;
     background: #F2E6D5;
     display: grid;
     place-items: center;
@@ -347,17 +347,17 @@ h3 {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center center
+    object-position: 50% 50%
 }
 
 .photo-fit-contain {
     object-fit: contain !important;
-    object-position: center center !important
+    object-position: 50% 50% !important
 }
 
 .photo-fit-cover {
     object-fit: cover !important;
-    object-position: center center !important
+    object-position: 50% 50% !important
 }
 
 .gallery {
@@ -736,7 +736,7 @@ h3 {
 
 .form-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px
 }
 
@@ -901,7 +901,7 @@ td {
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px
 }
 
@@ -974,11 +974,11 @@ td {
         min-height: 620px;
         padding-top: 55px;
         padding-bottom: 55px;
-        border-radius: 0 0 24px 24px
+        border-radius: 0
     }
 
     .hero::before {
-        background: linear-gradient(90deg, rgba(248, 245, 237, .94) 0%, rgba(248, 245, 237, .82) 60%, rgba(248, 245, 237, .44) 100%)
+        background: linear-gradient(90deg, rgba(248, 245, 237, .68) 0%, rgba(248, 245, 237, .44) 60%, rgba(248, 245, 237, .16) 100%)
     }
 
     .hero-art {
@@ -1213,4 +1213,242 @@ td {
     .filter-submit { grid-column: 1; }
     .price-fields { grid-template-columns: 1fr 1fr; }
     .dogs-intro-note { font-size: 17px; }
+}
+
+.quote-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.quote-grid blockquote {
+    min-width: 0;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+.quote-grid blockquote footer {
+    margin-top: 12px;
+    padding: 0;
+    background: transparent;
+}
+
+/* Shared layout safeguards for narrow screens and long owner-provided text. */
+img,
+video,
+svg,
+canvas {
+    max-width: 100%;
+}
+
+main,
+main > *,
+.dog-grid > *,
+.litter-grid > *,
+.detail-grid > *,
+.card-copy,
+.admin-panel,
+.admin-panel > *,
+.record-form > * {
+    min-width: 0;
+}
+
+.card-top,
+.card-actions,
+.admin-heading {
+    flex-wrap: wrap;
+}
+
+.card-top {
+    gap: 6px 10px;
+}
+
+.card-copy h3,
+.card-copy p,
+.litter-card h2,
+.litter-card h3,
+.admin-item,
+.health-row,
+.timeline,
+.faq-list summary,
+.faq-list p,
+.page-heading,
+.article-copy {
+    overflow-wrap: anywhere;
+}
+
+.card-actions a {
+    flex: 1 1 90px;
+}
+
+.admin-tabs {
+    flex-wrap: wrap;
+    gap: 6px 18px;
+}
+
+.admin-panel {
+    padding: clamp(16px, 3vw, 27px);
+}
+
+.admin-panel input,
+.admin-panel select,
+.admin-panel textarea,
+.form-card input,
+.form-card select,
+.form-card textarea {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.table-wrap {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+}
+
+.table-wrap table {
+    min-width: 680px;
+}
+
+pre {
+    max-width: 100%;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.pagination {
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}
+
+@media (max-width: 880px) {
+    .dog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-header {
+        position: sticky;
+        min-height: 74px;
+    }
+
+    .menu-toggle {
+        display: block;
+        flex: 0 0 auto;
+        padding: 10px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+    }
+
+    nav#primary-nav {
+        display: none;
+        position: absolute;
+        inset: 74px 0 auto;
+        background: var(--cream);
+        padding: 20px 24px 24px;
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    nav#primary-nav.open {
+        display: flex;
+    }
+
+    nav#primary-nav > a {
+        font-size: 16px;
+        padding: 8px;
+    }
+}
+
+@media (max-width: 540px) {
+    .dog-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .photo-placeholder {
+        height: clamp(240px, 65vw, 330px);
+    }
+
+    .admin-shell {
+        padding: 30px 16px 80px;
+    }
+
+    .admin-heading h1 {
+        font-size: clamp(25px, 8vw, 36px);
+        overflow-wrap: anywhere;
+    }
+
+    .admin-tabs {
+        gap: 4px 14px;
+    }
+
+    .admin-tabs button {
+        padding: 9px 0;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats > div {
+        padding: 14px;
+    }
+
+    .stats strong {
+        font-size: clamp(23px, 7vw, 32px);
+    }
+
+    .filters-heading,
+    .results-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .quote-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pagination {
+        padding: 24px 8px;
+    }
+}
+
+@media (max-width: 380px) {
+    .site-header {
+        gap: 12px;
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .wordmark {
+        font-size: 12px;
+        letter-spacing: .08em;
+        white-space: normal;
+    }
+
+    .wordmark small {
+        font-size: 8px;
+        letter-spacing: .1em;
+    }
+
+    .section,
+    .dogs-intro,
+    .catalogue {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .card-copy {
+        padding-right: 17px;
+        padding-left: 17px;
+    }
+
+    .lightbox {
+        grid-template-columns: 38px minmax(0, 1fr) 38px;
+        gap: 4px;
+    }
 }
