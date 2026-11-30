@@ -116,17 +116,54 @@ nav#primary-nav>a {
 }
 
 .hero {
-    min-height: 620px;
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
+    position: relative;
+    isolation: isolate;
+    min-height: 660px;
+    display: flex;
     align-items: center;
     padding: 70px clamp(24px, 8vw, 128px);
-    gap: 4vw;
-    overflow: hidden
+    overflow: hidden;
+    background: #e9e3d5;
+    border-radius: 0 0 34px 34px
+}
+
+.hero-background {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%
+}
+
+.hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    background: linear-gradient(90deg, rgba(248, 245, 237, .96) 0%, rgba(248, 245, 237, .88) 38%, rgba(248, 245, 237, .45) 66%, rgba(248, 245, 237, .08) 100%)
 }
 
 .hero-copy {
+    position: relative;
+    z-index: 1;
     max-width: 660px
+}
+
+.hero-credit {
+    max-width: 590px;
+    margin-top: 22px;
+    color: #55564b;
+    font-size: 11px;
+    line-height: 1.5
+}
+
+.hero-credit a {
+    color: #34453a;
+    text-decoration: underline;
+    text-underline-offset: 2px
 }
 
 .eyebrow {
@@ -233,17 +270,6 @@ h3 {
     overflow: hidden
 }
 
-.hero-photo {
-    width: 100%;
-    height: 430px;
-    border-radius: 28px;
-    background-color: #f1d8c3;
-    background-position: center;
-    background-size: cover;
-    box-shadow: var(--shadow);
-    overflow: hidden
-}
-
 .sun {
     position: absolute;
     width: 290px;
@@ -326,7 +352,25 @@ h3 {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover
+    object-fit: cover;
+    object-position: center center
+}
+
+.photo-fit-contain {
+    object-fit: contain !important;
+    object-position: center center !important
+}
+
+.photo-fit-cover {
+    object-fit: cover !important;
+    object-position: center center !important
+}
+
+.gallery-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #e9e3d5
 }
 
 .gallery {
@@ -352,7 +396,8 @@ h3 {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover
+    object-fit: cover;
+    object-position: center center
 }
 
 .gallery-thumbs {
@@ -390,7 +435,8 @@ h3 {
     width: 100%;
     max-height: 620px;
     border-radius: 24px;
-    object-fit: cover
+    object-fit: cover;
+    object-position: center center
 }
 
 .lightbox {
@@ -926,16 +972,17 @@ td {
     }
 
     .hero {
-        grid-template-columns: 1fr;
-        padding-top: 55px
+        min-height: 620px;
+        padding-top: 55px;
+        padding-bottom: 55px;
+        border-radius: 0 0 24px 24px
+    }
+
+    .hero::before {
+        background: linear-gradient(90deg, rgba(248, 245, 237, .94) 0%, rgba(248, 245, 237, .82) 60%, rgba(248, 245, 237, .44) 100%)
     }
 
     .hero-art {
-        height: 340px;
-        order: -1
-    }
-
-    .hero-photo {
         height: 340px;
         order: -1
     }
@@ -1023,11 +1070,6 @@ td {
 
     .hero-art {
         height: 285px
-    }
-
-    .hero-photo {
-        height: 285px;
-        border-radius: 20px
     }
 
     .silhouette {
