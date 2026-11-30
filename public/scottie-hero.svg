@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Scottish Terrier in a garden</title>
+  <desc id="desc">A warm, editorial illustration of a black Scottish Terrier standing in a soft green garden.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f5d8bd"/>
+      <stop offset="1" stop-color="#f2b798"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#34382f"/>
+      <stop offset="1" stop-color="#171d18"/>
+    </linearGradient>
+    <pattern id="grain" width="120" height="120" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="18" r="1" fill="#fff" opacity=".25"/>
+      <circle cx="74" cy="51" r="1.2" fill="#8d6957" opacity=".12"/>
+      <circle cx="42" cy="102" r=".8" fill="#fff" opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <circle cx="884" cy="230" r="166" fill="#f6e5bd" opacity=".78"/>
+  <path d="M0 624c176-91 305-62 452-7 167 63 279 45 409-15 133-61 235-78 339-43v341H0z" fill="#b5b78b"/>
+  <path d="M0 708c194-62 322-38 475 5 181 51 333 55 469 6 92-33 168-42 256-27v208H0z" fill="#78876b"/>
+  <path d="M0 790c183-51 344-17 501 22 176 44 380 33 699-25v113H0z" fill="#536b57"/>
+  <path d="M748 113c100-65 209-79 310-32 40 19 73 47 95 79-110-45-239-37-383 28-15-26-23-50-22-75z" fill="#dd9a78" opacity=".48"/>
+  <g fill="none" stroke="#f7e8d5" stroke-width="3" opacity=".8">
+    <path d="M849 644c-5-93 8-187 39-282"/><path d="M1039 677c9-90 7-167-6-233"/>
+    <path d="M796 676c-2-54-16-103-43-148"/><path d="M1094 658c20-46 47-78 82-97"/>
+  </g>
+  <g fill="#f7e8d5" opacity=".9">
+    <path d="M862 350c-27-36-9-63 16-65 24-2 37 26 13 53 36-25 64-7 58 17-6 24-37 31-62 8 15 34-6 57-29 46-22-10-19-42 4-59z"/>
+    <path d="M1024 439c-22-29-8-51 13-52 20-2 30 21 11 43 29-20 52-6 47 14-5 20-30 25-50 7 12 28-5 46-23 37-18-8-15-34 2-49z"/>
+  </g>
+  <g fill="#e2a16f"><circle cx="887" cy="374" r="7"/><circle cx="1042" cy="457" r="6"/></g>
+  <ellipse cx="548" cy="746" rx="336" ry="47" fill="#334d3f" opacity=".22"/>
+  <g>
+    <!-- compact body, deep chest and sturdy legs -->
+    <path d="M310 477c37-92 117-142 245-148 128-6 225 35 269 126 28 57 22 127-4 177-23 45-67 73-127 77l-267 6c-95 2-158-34-179-100-15-47 3-96 63-138z" fill="url(#coat)"/>
+    <path d="M433 648c-4 42-11 94-16 132-2 21-20 35-42 35h-52c-19 0-29-18-18-33l57-83 8-54z" fill="#222821"/>
+    <path d="M572 662c-1 40-2 81-5 119-2 20-18 34-39 34h-48c-20 0-29-19-18-34l46-67 10-55z" fill="#252a23"/>
+    <path d="M699 652c4 39 11 83 18 122 4 20 22 33 43 32l48-2c19-1 27-20 15-35l-60-77-8-55z" fill="#1d241e"/>
+    <path d="M795 578c16 35 26 88 28 141 1 21 18 35 40 34l48-3c19-1 27-20 14-35l-68-79-16-81z" fill="#202720"/>
+    <path d="M358 481c45-84 119-110 224-108 103 2 185 36 225 105-30 26-73 44-124 48-128 9-240-2-325-45z" fill="#66705c" opacity=".35"/>
+    <!-- unmistakable Scottie head, brows, beard and upright ears -->
+    <path d="M647 375c11-47 26-100 53-130 13 35 19 57 18 77 27-29 55-42 87-45 11 24 18 52 17 78 43 21 75 56 90 102 10 29 4 58-18 78l-30 26c-25 19-54 27-87 22-34-5-59-22-75-50-21-35-35-76-55-114z" fill="url(#coat)"/>
+    <path d="M707 280c-10 28-16 55-20 83 19-13 39-24 61-31-9-20-22-38-41-52z" fill="#131914"/>
+    <path d="M790 282c18 17 32 37 42 60-20-3-42-2-63 5 2-24 8-45 21-65z" fill="#131914"/>
+    <path d="M723 399c17-11 36-12 55-2-14 3-25 10-33 22z" fill="#eee2cb"/>
+    <path d="M797 397c18-10 37-7 54 5-14 1-27 7-37 18z" fill="#eee2cb"/>
+    <circle cx="756" cy="410" r="6" fill="#20251f"/><circle cx="828" cy="410" r="6" fill="#20251f"/>
+    <path d="M838 438c35-8 64-2 86 15-6 17-24 28-50 30l-41-2 5-43z" fill="#101511"/>
+    <path d="M737 444c22 31 48 49 78 54 34 5 66-1 97-19-11 53-35 91-72 112-31 18-64 17-88-6-22-21-35-58-39-111z" fill="#32372f"/>
+    <path d="M742 481c14 23 31 38 50 43 19 5 37 2 53-8-9 28-24 48-47 56-23-5-40-30-56-91z" fill="#625f50"/>
+    <path d="M901 459c13 1 25-1 35-6-4 23-17 37-38 42l3-36z" fill="#1a201a"/>
+    <path d="M282 509c-32 9-58 6-79-9 3 39 29 67 71 74l26-30z" fill="#252b24"/>
+    <path d="M335 790h-95c-13 0-19 15-8 23 12 8 50 12 91 7 18-2 25-20 12-30zM520 791h-92c-14 0-20 15-9 23 12 8 49 12 90 7 18-2 25-20 11-30zM799 787h-94c-14 0-20 15-9 23 12 8 50 12 91 7 18-2 25-20 12-30zM920 785h-95c-13 0-19 15-8 23 12 8 50 12 91 7 18-2 25-20 12-30z" fill="#171e18"/>
+    <path d="M690 552c22 17 39 23 54 18" fill="none" stroke="#77806a" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g fill="#f3d9bd" opacity=".9">
+    <circle cx="159" cy="678" r="6"/><circle cx="177" cy="663" r="6"/><circle cx="193" cy="682" r="6"/>
+    <circle cx="1081" cy="755" r="6"/><circle cx="1098" cy="740" r="6"/><circle cx="1113" cy="759" r="6"/>
+  </g>
+  <rect width="1200" height="900" fill="url(#grain)"/>
+</svg>
