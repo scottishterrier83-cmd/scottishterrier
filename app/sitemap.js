@@ -1,4 +1,4 @@
-import {getDogs,getHistoricalDogs,getLitters,getArticles,getParents,getFAQs} from '../lib/data.js';
+import {getDogs,getSoldDogs,getHistoricalDogs,getLitters,getArticles,getParents,getFAQs} from '../lib/data.js';
 import {siteOrigin} from '../lib/seo.js';
 
 export const dynamic='force-dynamic';
@@ -11,8 +11,8 @@ function updated(value){
 
 export default async function sitemap(){
   const base=siteOrigin();
-  const [dogs,oldDogs,upcoming,history,articles,parents,faqs]=await Promise.all([
-    getDogs(),getHistoricalDogs(),getLitters(false),getLitters(true),getArticles(),getParents(),getFAQs(false),
+  const [dogs,soldDogs,oldDogs,upcoming,history,articles,parents,faqs]=await Promise.all([
+    getDogs(),getSoldDogs(),getHistoricalDogs(),getLitters(false),getLitters(true),getArticles(),getParents(),getFAQs(false),
   ]);
   const reviewed=articles.filter(article=>article.reviewed_at);
   const pages=['/','/dogs','/litters','/history','/contact'];
@@ -24,7 +24,7 @@ export default async function sitemap(){
     if(date)item.lastModified=date;
     urls.set(item.url,item);
   };
-  for(const dog of [...dogs,...oldDogs])add(`/dogs/${dog.slug}`,dog.updated_at||dog.created_at);
+  for(const dog of [...dogs,...soldDogs,...oldDogs])add(`/dogs/${dog.slug}`,dog.updated_at||dog.created_at);
   for(const litter of [...upcoming,...history])add(`/litters/${litter.slug}`,litter.updated_at||litter.created_at);
   for(const article of reviewed)add(`/guide/${article.slug}`,article.reviewed_at);
   for(const parent of parents)add(`/parents/${parent.slug}`,parent.updated_at||parent.created_at);

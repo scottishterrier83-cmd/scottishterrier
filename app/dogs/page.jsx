@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getDogs } from "../../lib/data.js";
+import { getDogs, getSoldDogs } from "../../lib/data.js";
 import { getLang, copy } from "../../lib/copy.js";
 import { DogCard } from "../../components/dog-card.jsx";
 export const dynamic = "force-dynamic";
@@ -28,7 +28,9 @@ export default async function DogsPage({ searchParams }) {
   const sp = await searchParams,
     l = getLang(sp),
     d = copy[l];
-  let rows = await getDogs();
+  const [availableDogs, soldDogs] = await Promise.all([getDogs(), getSoldDogs()]);
+  const allDogs = [...availableDogs, ...soldDogs];
+  let rows = [...allDogs];
   const q = norm(sp.q || "").trim();
   if (q)
     rows = rows.filter((x) => norm(`${x.name} ${x.reference}`).includes(q));
@@ -75,7 +77,7 @@ export default async function DogsPage({ searchParams }) {
     visible = rows.slice((page - 1) * size, page * size);
   const colors = [
       ...new Set(
-        (await getDogs())
+        allDogs
           .map((x) => x.colour)
           .filter(Boolean),
       ),
@@ -118,7 +120,7 @@ export default async function DogsPage({ searchParams }) {
             {d.status}
             <select name="status" defaultValue={sp.status || ""}>
               <option value="">{l === "fr" ? "Tous" : "All"}</option>
-              {["Available", "Reserved", "Upcoming"].map((x) => (
+              {["Available", "Reserved", "Upcoming", "Sold"].map((x) => (
                 <option key={x}>{x}</option>
               ))}
             </select>
